@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enquête Satisfaction & Besoins</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+        :root {
+            --primary-color: #2563eb;
+            /* Bleu moderne */
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-color: #1f2937;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 100%);
+            min-height: 100vh;
+            color: var(--text-color);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Centrage vertical */
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 650px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        /* --- LOGO ZONE --- */
+        .logo-container {
+            text-align: center;
+            margin-bottom: 25px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .logo-placeholder {
+            width: 100px;
+            height: 100px;
+            background-color: #ffffff;
+            border-radius: 20px;
+            /* Carré arrondi */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.1),
+                0 10px 25px rgba(37, 99, 235, 0.2);
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .logo-placeholder:hover {
+            transform: scale(1.05) rotate(3deg);
+        }
+
+        .logo-placeholder img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 15px;
+            /* Image aussi carrée */
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 26px;
+            color: #111;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 35px;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- ANIMATIONS GENERALES --- */
+        .container {
+            animation: slideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Effet cascade sur les éléments du formulaire */
+        .form-content>div,
+        .form-content>label,
+        .form-content>select,
+        .form-content>textarea,
+        .form-content>.checkbox-group {
+            opacity: 0;
+            animation: fadeInStagger 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeInStagger {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Délais pour l'effet cascade */
+        .form-content>*:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .form-content>*:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .form-content>*:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .form-content>*:nth-child(4) {
+            animation-delay: 0.25s;
+        }
+
+        .form-content>*:nth-child(5) {
+            animation-delay: 0.3s;
+        }
+
+        .form-content>*:nth-child(6) {
+            animation-delay: 0.35s;
+        }
+
+        .form-content>*:nth-child(7) {
+            animation-delay: 0.4s;
+        }
+
+        .form-content>*:nth-child(8) {
+            animation-delay: 0.45s;
+        }
+
+        .form-content>*:nth-child(9) {
+            animation-delay: 0.5s;
+        }
+
+
+        label {
+            font-weight: 600;
+            font-size: 14px;
+            display: block;
+            margin-bottom: 8px;
+            margin-top: 20px;
+            color: #374151;
+        }
+
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            background-color: #f9fafb;
+            font-family: inherit;
+            font-size: 14px;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary-color);
+            background-color: #fff;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Checkboxes modernes */
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            padding: 10px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .checkbox-item:hover {
+            background: #eff6ff;
+            border-color: var(--primary-color);
+        }
+
+        .checkbox-item input {
+            margin-right: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.4);
+        }
+
+        /* --- RESPONSIVE MOBILE --- */
+        .input-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 25px 20px;
+            }
+
+            .input-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+                /* 1 colonne sur mobile */
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .logo-placeholder {
+                width: 80px;
+                height: 80px;
+            }
+
+            .logo-placeholder img {
+                width: 70px;
+                height: 70px;
+            }
+
+            .logo-placeholder img {
+                width: 70px;
+                height: 70px;
+            }
+        }
+
+        /* --- JS ENHANCEMENTS --- */
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #2563eb, #10b981);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* Ripple Effect */
+        .ripple {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-anim 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-anim {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        button {
+            position: relative;
+            overflow: hidden;
+            /* Pour l'effet ripple */
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo-container">
+            <div class="logo-placeholder">
+                <img src="logo.png" alt="Logo Ici"
+                    onerror="this.style.display='none'; this.parentNode.innerText='LOGO ICI'">
+            </div>
+        </div>
+
+        <h1>Formulaire de Projet</h1>
+        <p class="subtitle">Analyse des besoins & Espaces Récréatifs</p>
+
+        <!-- Barre de progression -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <form action="save.php" method="POST" class="form-content" id="surveyForm">
+
+            <div class="input-row">
+                <div style="flex: 1;">
+                    <label>Nom & Prénom</label>
+                    <input type="text" name="nom" placeholder="Votre réponse" required>
+                </div>
+                <div style="flex: 1;">
+                    <label>Groupe</label>
+                    <input type="text" name="groupe" placeholder="Ex: GE108" required>
+                </div>
+            </div>
+
+            <label>Filière (ISTA/Technopolis)</label>
+            <select name="filiere" required>
+                <option value="" disabled selected>Sélectionnez votre filière...</option>
+                <optgroup label="Technicien Spécialisé">
+                    <option value="Gestion Hôtelière">Gestion Hôtelière</option>
+                    <option value="Marketing Hôtelier">Marketing Hôtelier et Touristique</option>
+                    <option value="Animation Touristique">Animation Touristique</option>
+                    <option value="Management Touristique">Management Touristique</option>
+                    <option value="TSGE">Gestion des Entreprises (TSGE)</option>
+                    <option value="Dev Digital">Développement Digital (Full Stack)</option>
+                    <option value="Infra Digitale">Infrastructure Digitale</option>
+                    <option value="Commerce Marketing">Commerce et Marketing</option>
+                </optgroup>
+                <optgroup label="Technicien & Qualif">
+                    <option value="Art Culinaire">Art Culinaire / Cuisine</option>
+                    <option value="Restauration">Service de Restauration</option>
+                    <option value="Boulangerie">Boulangerie Pâtisserie</option>
+                    <option value="Maintenance Hôtelière">Maintenance Hôtelière</option>
+                    <option value="Comptable">Comptable d'Entreprises</option>
+                    <option value="Assistant Admin">Assistant Administratif</option>
+                    <option value="Agent Restauration">Agent de Restauration</option>
+                    <option value="Cablage Auto">Opérateur Câblage (Technopolis)</option>
+                </optgroup>
+            </select>
+
+            <label>1. Quels problèmes rencontrez-vous dans les espaces communs ?</label>
+            <div class="checkbox-group">
+                <label class="checkbox-item"><input type="checkbox" name="problemes[]" value="Pas de sièges"> Pas de
+                    chaises/bancs</label>
+                <label class="checkbox-item"><input type="checkbox" name="problemes[]" value="Ennui"> Manque
+                    d'activités</label>
+                <label class="checkbox-item"><input type="checkbox" name="problemes[]" value="Bruit/Stress"> Bruit /
+                    Stress</label>
+                <label class="checkbox-item"><input type="checkbox" name="problemes[]" value="Connexion"> Problème
+                    Wifi/Réseau</label>
+            </div>
+
+            <label>2. Que faites-vous pendant vos pauses (Routine) ?</label>
+            <textarea name="habitudes" rows="3" placeholder="Ex: Je reste debout, je sors dehors..."
+                required></textarea>
+
+            <label>3. Comment vous débrouillez-vous actuellement ?</label>
+            <textarea name="solutions" rows="3" placeholder="Vos solutions temporaires..." required></textarea>
+
+            <label>4. impact souhaité de l'espace récréatif ?</label>
+            <textarea name="impact" rows="4" placeholder="Décrivez l'impact souhaité..." required></textarea>
+
+            <button type="submit">Envoyer ma réponse</button>
+        </form>
+    </div>
+
+    <script>
+        // --- 1. Progress Bar Logic ---
+        const form = document.getElementById('surveyForm');
+        const progressBar = document.getElementById('progressBar');
+        const inputs = form.querySelectorAll('input, select, textarea');
+
+        function updateProgress() {
+            let total = inputs.length;
+            let filled = 0;
+
+            inputs.forEach(input => {
+                if (input.type === 'checkbox') {
+                    // Pour les checkboxes, on ne compte pas individuellement, mais par groupe ?
+                    // Simplification : on compte si cochée.
+                    // Mieux : on ignore les checkboxes pour le % simple ou on compte le groupe.
+                    // Ici on va juste vérifier si value n'est pas vide pour text/select
+                    if (input.checked) filled++;
+                } else if (input.checkValidity() && input.value.trim() !== '') {
+                    filled++;
+                }
+            });
+
+            // Ajustement approximatif : comme il y a plusieurs checkboxes, le total peut être grand.
+            // On va simplifier : on regarde juste le ratio global inputs valides / total inputs requis
+            // Pour faire propre, on cible les champs 'required'.
+            const requiredInputs = form.querySelectorAll('[required]');
+            let requiredTotal = requiredInputs.length;
+            let requiredFilled = 0;
+
+            requiredInputs.forEach(inp => {
+                if (inp.value.trim() !== '') requiredFilled++;
+            });
+
+            let percent = (requiredFilled / requiredTotal) * 100;
+            progressBar.style.width = percent + '%';
+        }
+
+        inputs.forEach(input => {
+            input.addEventListener('input', updateProgress);
+            input.addEventListener('change', updateProgress);
+        });
+
+        // --- 2. Ripple Effect on Button ---
+        const btn = document.querySelector('button');
+        btn.addEventListener('click', function (e) {
+            let x = e.clientX - e.target.offsetLeft;
+            let y = e.clientY - e.target.offsetTop;
+
+            let ripples = document.createElement('span');
+            ripples.style.left = x + 'px';
+            ripples.style.top = y + 'px';
+            ripples.classList.add('ripple');
+            this.appendChild(ripples);
+
+            setTimeout(() => {
+                ripples.remove();
+            }, 1000);
+        });
+    </script>
+</body>
+
+</html>
